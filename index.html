@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost &amp; Found Management System | Bennett University</title>
+  <meta name="description" content="Official Lost and Found portal for Bennett University. Report lost or found items, browse reports, and find matches across the campus.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="top-bar" aria-label="Course and University Affiliation">
+    <div class="container top-bar-content">
+      <div class="top-bar-left">
+        <span class="badge-gold">Academic Project &middot; Milestone 2</span>
+        <span>School of Computer Science Engineering and Technology &bull; Bennett University</span>
+      </div>
+      <div class="top-bar-right">
+        <span>Course: Computational Thinking and Programming <strong>(2026CSAE100)</strong></span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-container">
+      <a href="#home" class="brand-link" aria-label="Bennett University Lost and Found Portal Home">
+        <div class="brand-crest">
+          <svg viewBox="0 0 48 48" width="38" height="38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 4L4 12V24C4 35.04 12.56 45.12 24 48C35.44 45.12 44 35.04 44 24V12L24 4Z" fill="#0B2545" stroke="#C59B27" stroke-width="2.5"/>
+            <path d="M24 10L10 16V24C10 32.5 16 40 24 42.5C32 40 38 32.5 38 24V16L24 10Z" fill="#133E70"/>
+            <path d="M24 16L18 22H30L24 16Z" fill="#C59B27"/>
+            <path d="M19 25H29V33C29 34 27 36 24 36C21 36 19 34 19 33V25Z" fill="#FFFFFF"/>
+            <circle cx="24" cy="28.5" r="2" fill="#0B2545"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-univ">BENNETT UNIVERSITY</span>
+          <span class="brand-title">Lost &amp; Found Portal</span>
+        </div>
+      </a>
+
+      <!-- Mobile Navigation Hamburger -->
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+        <span class="hamburger-bar"></span>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#report-lost" class="nav-link">Report Lost</a></li>
+          <li><a href="#report-found" class="nav-link">Report Found</a></li>
+          <li><a href="#browse" class="nav-link">Browse Items</a></li>
+          <li><a href="#matches" class="nav-link">Find Matches</a></li>
+          <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+        </ul>
+        <div class="nav-cta">
+          <button type="button" id="staff-btn" class="btn btn-secondary btn-sm">Staff Login</button>
+          <a href="#report-section" class="btn btn-gold btn-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Report an Item
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section">
+      <div class="hero-background-pattern"></div>
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            Official Campus Registry System
+          </div>
+          <h1 class="hero-title">Lost Something? Found Something?</h1>
+          <p class="hero-subtitle">
+            One platform to report, search and reconnect lost belongings across Bennett University.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#report-lost" class="btn btn-primary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              Report Lost Item
+            </a>
+            <a href="#report-found" class="btn btn-secondary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              Report Found Item
+            </a>
+          </div>
+
+          <!-- Quick Statistics Bar in Hero -->
+          <div class="hero-stats-wrapper">
+            <div class="hero-stat-card">
+              <div class="stat-icon icon-navy">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="hero-total-reports">0</span>
+                <span class="stat-label">Total Reports</span>
+              </div>
+            </div>
+
+            <div class="hero-stat-card">
+              <div class="stat-icon icon-lost">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="15" y1="9" x2="9" y2="15"></line>
+                  <line x1="9" y1="9" x2="15" y2="15"></line>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="hero-lost-items">0</span>
+                <span class="stat-label">Lost Items</span>
+              </div>
+            </div>
+
+            <div class="hero-stat-card">
+              <div class="stat-icon icon-found">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="hero-found-items">0</span>
+                <span class="stat-label">Found Items</span>
+              </div>
+            </div>
+
+            <div class="hero-stat-card">
+              <div class="stat-icon icon-returned">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-number" id="hero-returned-items">0</span>
+                <span class="stat-label">Returned Items</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="section section-light" id="how-it-works">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Campus Protocol</span>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-subtitle">A straightforward 4-step workflow to recover lost belongings quickly and transparently.</p>
+        </div>
+
+        <div class="how-it-works-grid">
+          <div class="workflow-card">
+            <div class="workflow-step-num">01</div>
+            <div class="workflow-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+            </div>
+            <h3 class="workflow-title">Report</h3>
+            <p class="workflow-desc">Submit details of your lost or found item with accurate colour, location, and contact information.</p>
+          </div>
+
+          <div class="workflow-card">
+            <div class="workflow-step-num">02</div>
+            <div class="workflow-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
+            <h3 class="workflow-title">Search</h3>
+            <p class="workflow-desc">Browse and search through all reported items in real time filtered by name, colour, or campus location.</p>
+          </div>
+
+          <div class="workflow-card">
+            <div class="workflow-step-num">03</div>
+            <div class="workflow-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+            </div>
+            <h3 class="workflow-title">Match</h3>
+            <p class="workflow-desc">Find possible matches between lost and found items using a transparent 11-point scoring system.</p>
+          </div>
+
+          <div class="workflow-card">
+            <div class="workflow-step-num">04</div>
+            <div class="workflow-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <h3 class="workflow-title">Return</h3>
+            <p class="workflow-desc">Update an item once it has been returned to its owner to keep university records current and reliable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORT SECTION (Lost & Found Forms Side-by-Side) -->
+    <section class="section" id="report-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Submission Forms</span>
+          <h2 class="section-title">Report an Item</h2>
+          <p class="section-subtitle">Choose the appropriate form below to log a lost or found possession into the university registry.</p>
+        </div>
+
+        <div class="forms-wrapper">
+          <!-- REPORT LOST ITEM FORM -->
+          <div class="form-card" id="report-lost">
+            <div class="form-card-header form-header-lost">
+              <div class="form-badge-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="form-title">Report Lost Item</h3>
+                <p class="form-subtitle">Lost an item on campus? Register its details below.</p>
+              </div>
+            </div>
+
+            <form id="lost-form" class="item-form" novalidate>
+              <div class="form-group">
+                <label for="lost-name" class="form-label">
+                  Item Name <span class="required">*</span>
+                </label>
+                <div class="input-with-icon">
+                  <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                  <input type="text" id="lost-name" name="name" class="form-control" placeholder="e.g. black wallet, iPhone, ID card" required>
+                </div>
+                <small class="field-error" id="lost-name-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="lost-colour" class="form-label">
+                  Colour <span class="required">*</span>
+                </label>
+                <div class="input-with-icon">
+                  <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                  </svg>
+                  <input type="text" id="lost-colour" name="colour" class="form-control" placeholder="e.g. black, blue, silver" required>
+                </div>
+                <small class="field-error" id="lost-colour-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="lost-place" class="form-label">
+                  Location Where It Was Lost <span class="required">*</span>
+                </label>
+                <div class="input-with-icon">
+                  <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <input type="text" id="lost-place" name="place" class="form-control" placeholder="e.g. library, core 1, cafeteria, football ground" required>
+                </div>
+                <small class="field-error" id="lost-place-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="lost-contact" class="form-label">
+                  Phone Number or Email <span class="required">*</span>
+                </label>
+                <div class="input-with-icon">
+                  <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <input type="text" id="lost-contact" name="contact" class="form-control" placeholder="e.g. 9876543210 or name@bennett.edu.in" required>
+                </div>
+                <small class="field-error" id="lost-contact-error"></small>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="lost-category" class="form-label">Category <span class="required">*</span></label>
+                  <select id="lost-category" name="category" class="form-control no-icon" required><option value="">Select category</option><option value="electronics">Electronics</option><option value="wallet/cards">Wallet / Cards</option><option value="bag">Bag</option><option value="clothing">Clothing</option><option value="books/stationery">Books / Stationery</option><option value="keys">Keys</option><option value="accessories">Accessories</option><option value="other">Other</option></select>
+                  <small class="field-error" id="lost-category-error"></small>
+                </div>
+                <div class="form-group">
+                  <label for="lost-date" class="form-label">Date <span class="required">*</span></label>
+                  <input type="date" id="lost-date" name="date" class="form-control no-icon" required>
+                  <small class="field-error" id="lost-date-error"></small>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="lost-photo" class="form-label">Photo <span class="optional">(optional)</span></label>
+                <input type="file" id="lost-photo" accept="image/*" class="form-control no-icon">
+                <small class="field-error" id="lost-photo-error"></small>
+              </div>
+
+              <div class="form-feedback" id="lost-form-feedback" role="alert"></div>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                <span id="lost-submit-label">Submit Lost Item</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-block edit-cancel" id="lost-cancel-edit" hidden>Cancel editing</button>
+            </form>
+          </div>
+
+          <!-- REPORT FOUND ITEM FORM -->
+          <div class="form-card" id="report-found">
+            <div class="form-card-header form-header-found">
+              <div class="form-badge-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <div>
+                <h3 class="form-title">Report Found Item</h3>
+                <p class="form-subtitle">Found an item on campus? Help return it to its owner.</p>
+              </div>
+            </div>
+
+            <form id="found-form" class="item-form" novalidate>
+              <div class="form-group">
+                <label for="found-name" class="form-label">
+                  Item Name <span class="required">*</span>
+                </label>
+                <div class="input-with-icon">
+                  <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                  </svg>
+                  <input type="text" id="found-name" name="name" class="form-control" placeholder="e.g. black wallet, iPhone, ID card" required>
+                </div>
+                <small class="field-error" id="found-name-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="found-colour" class="form-label">
+                  Colour <span class="required">*</span>
+                </label>
+                <div class="input-with-icon">
+                  <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                  </svg>
+                  <input type="text" id="found-colour" name="colour" class="form-control" placeholder="e.g. black, blue, silver" required>
+                </div>
+                <small class="field-error" id="found-colour-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="found-place" class="form-label">
+                  Location Where It Was Found <span class="required">*</span>
+                </label>
+                <div class="input-with-icon">
+                  <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <input type="text" id="found-place" name="place" class="form-control" placeholder="e.g. library, core 1, cafeteria, football ground" required>
+                </div>
+                <small class="field-error" id="found-place-error"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="found-contact" class="form-label">
+                  Phone Number or Email <span class="required">*</span>
+                </label>
+                <div class="input-with-icon">
+                  <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <input type="text" id="found-contact" name="contact" class="form-control" placeholder="e.g. 9876543210 or finder@bennett.edu.in" required>
+                </div>
+                <small class="field-error" id="found-contact-error"></small>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="found-category" class="form-label">Category <span class="required">*</span></label>
+                  <select id="found-category" name="category" class="form-control no-icon" required><option value="">Select category</option><option value="electronics">Electronics</option><option value="wallet/cards">Wallet / Cards</option><option value="bag">Bag</option><option value="clothing">Clothing</option><option value="books/stationery">Books / Stationery</option><option value="keys">Keys</option><option value="accessories">Accessories</option><option value="other">Other</option></select>
+                  <small class="field-error" id="found-category-error"></small>
+                </div>
+                <div class="form-group">
+                  <label for="found-date" class="form-label">Date <span class="required">*</span></label>
+                  <input type="date" id="found-date" name="date" class="form-control no-icon" required>
+                  <small class="field-error" id="found-date-error"></small>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="found-photo" class="form-label">Photo <span class="optional">(optional)</span></label>
+                <input type="file" id="found-photo" accept="image/*" class="form-control no-icon">
+                <small class="field-error" id="found-photo-error"></small>
+              </div>
+
+              <div class="form-feedback" id="found-form-feedback" role="alert"></div>
+
+              <button type="submit" class="btn btn-secondary btn-block">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <span id="found-submit-label">Submit Found Item</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-block edit-cancel" id="found-cancel-edit" hidden>Cancel editing</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BROWSE ALL ITEMS SECTION -->
+    <section class="section section-light" id="browse">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Campus Inventory</span>
+          <h2 class="section-title">Browse Reported Items</h2>
+          <p class="section-subtitle">Search and filter through all verified lost and found records registered in the system.</p>
+        </div>
+
+        <!-- Controls: Filters & Instant Search -->
+        <div class="browse-controls-card">
+          <div class="search-bar-wrapper">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Search by item name, colour, or location (instant)..." aria-label="Search items">
+            <button id="search-clear-btn" class="search-clear-btn" title="Clear search" aria-label="Clear search">
+              &times;
+            </button>
+          </div>
+
+          <div class="filter-pills-wrapper" role="tablist" aria-label="Item Filters">
+            <button class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
+              All Items (<span id="filter-count-all">0</span>)
+            </button>
+            <button class="filter-pill" data-filter="lost" role="tab" aria-selected="false">
+              Lost Items (<span id="filter-count-lost">0</span>)
+            </button>
+            <button class="filter-pill" data-filter="found" role="tab" aria-selected="false">
+              Found Items (<span id="filter-count-found">0</span>)
+            </button>
+            <button class="filter-pill" data-filter="open" role="tab" aria-selected="false">
+              Open Items (<span id="filter-count-open">0</span>)
+            </button>
+            <button class="filter-pill" data-filter="returned" role="tab" aria-selected="false">
+              Returned Items (<span id="filter-count-returned">0</span>)
+            </button>
+          </div>
+
+          <div class="browse-extra">
+            <select id="category-filter" class="form-control-sm" aria-label="Filter by category"><option value="all">All categories</option><option value="electronics">Electronics</option><option value="wallet/cards">Wallet / Cards</option><option value="bag">Bag</option><option value="clothing">Clothing</option><option value="books/stationery">Books / Stationery</option><option value="keys">Keys</option><option value="accessories">Accessories</option><option value="other">Other</option></select>
+            <select id="sort-select" class="form-control-sm" aria-label="Sort items">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name">Name A-Z</option>
+            </select>
+            <button type="button" id="export-btn" class="btn btn-sm btn-outline-navy staff-only">Export CSV</button>
+            <button type="button" id="sample-btn" class="btn btn-sm btn-outline-navy">Load demo data</button>
+          </div>
+        </div>
+
+        <!-- Results Counter & Status -->
+        <div class="browse-results-bar">
+          <span id="results-count-text">Showing 0 items</span>
+          <div class="quick-status-update staff-only">
+            <span class="status-quick-label">Quick Update:</span>
+            <input type="number" id="quick-return-id" class="form-control-sm" placeholder="Enter Item ID" min="1" aria-label="Item ID to update">
+            <button id="quick-return-btn" class="btn btn-sm btn-outline-navy">Mark as Returned</button>
+          </div>
+        </div>
+
+        <!-- Items Container -->
+        <div id="items-grid" class="items-grid" aria-live="polite">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- FIND POSSIBLE MATCHES SECTION -->
+    <section class="section" id="matches">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Algorithmic Correlation</span>
+          <h2 class="section-title">Find Possible Matches</h2>
+          <p class="section-subtitle">
+            Automated correlation between active open Lost and Found records adhering to course project matching logic.
+          </p>
+        </div>
+
+        <!-- Matching Rules Banner -->
+        <div class="match-rules-banner">
+          <div class="rules-header">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <strong>Match scoring (same rules as the Python tracker, max 11 points):</strong>
+          </div>
+          <ul class="rules-list">
+            <li>Compares <strong>open Lost</strong> records with <strong>open Found</strong> records; a found date earlier than the lost date is rejected.</li>
+            <li>Same category <strong>+3</strong> &middot; same / similar name <strong>+3</strong> (partly similar +2).</li>
+            <li>Same colour <strong>+2</strong> and same place <strong>+2</strong> (similar +1 each) &middot; dates within 2 days <strong>+1</strong>.</li>
+            <li>A score of <strong>6 or more</strong> is shown as a possible match, best score first.</li>
+          </ul>
+        </div>
+
+        <!-- Matches Output Container -->
+        <div id="matches-container" class="matches-container" aria-live="polite">
+          <!-- Rendered dynamically via findMatches() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD & SUMMARY SECTION -->
+    <section class="section section-light" id="dashboard">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Analytics &amp; Registry Summary</span>
+          <h2 class="section-title">System Dashboard</h2>
+          <p class="section-subtitle">Real-time statistics computed dynamically from records stored in browser storage.</p>
+        </div>
+
+        <!-- Dashboard Stat Cards -->
+        <div class="dashboard-stats-grid">
+          <div class="dash-stat-card border-navy">
+            <div class="dash-card-icon icon-navy">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+            </div>
+            <div class="dash-card-info">
+              <span class="dash-stat-label">Total Reports</span>
+              <span class="dash-stat-value" id="dash-total-reports">0</span>
+              <span class="dash-stat-sub">Lifetime campus submissions</span>
+            </div>
+          </div>
+
+          <div class="dash-stat-card border-lost">
+            <div class="dash-card-icon icon-lost">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+              </svg>
+            </div>
+            <div class="dash-card-info">
+              <span class="dash-stat-label">Total Lost Items</span>
+              <span class="dash-stat-value" id="dash-total-lost">0</span>
+              <span class="dash-stat-sub" id="dash-lost-sub">0% of total reports</span>
+            </div>
+          </div>
+
+          <div class="dash-stat-card border-found">
+            <div class="dash-card-icon icon-found">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <div class="dash-card-info">
+              <span class="dash-stat-label">Total Found Items</span>
+              <span class="dash-stat-value" id="dash-total-found">0</span>
+              <span class="dash-stat-sub" id="dash-found-sub">0% of total reports</span>
+            </div>
+          </div>
+
+          <div class="dash-stat-card border-open">
+            <div class="dash-card-icon icon-open">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="dash-card-info">
+              <span class="dash-stat-label">Total Open Items</span>
+              <span class="dash-stat-value" id="dash-total-open">0</span>
+              <span class="dash-stat-sub">Pending recovery or return</span>
+            </div>
+          </div>
+
+          <div class="dash-stat-card border-returned">
+            <div class="dash-card-icon icon-returned">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <div class="dash-card-info">
+              <span class="dash-stat-label">Total Returned Items</span>
+              <span class="dash-stat-value" id="dash-total-returned">0</span>
+              <span class="dash-stat-sub">Successfully reconciled</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Analytics Grid -->
+        <div class="visual-analytics-grid">
+          <!-- Resolution Rate Progress -->
+          <div class="analytics-card">
+            <div class="analytics-card-header">
+              <h3 class="analytics-title">Recovery &amp; Resolution Rate</h3>
+              <span class="analytics-badge" id="resolution-rate-badge">0% Resolved</span>
+            </div>
+            <p class="analytics-desc">Percentage of total reported items that have been successfully returned to their owners.</p>
+            
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill progress-bar-green" id="resolution-progress-bar" style="width: 0%;"></div>
+            </div>
+
+            <div class="progress-meta">
+              <span><strong>Returned:</strong> <span id="dash-returned-count">0</span> items</span>
+              <span><strong>Remaining Open:</strong> <span id="dash-open-count">0</span> items</span>
+            </div>
+          </div>
+
+          <!-- Lost vs Found Ratio -->
+          <div class="analytics-card">
+            <div class="analytics-card-header">
+              <h3 class="analytics-title">Report Composition (Lost vs. Found)</h3>
+              <span class="analytics-badge" id="composition-badge">0 Items</span>
+            </div>
+            <p class="analytics-desc">Distribution breakdown of items registered as lost compared to items found across campus.</p>
+            
+            <div class="split-progress-bar">
+              <div class="split-fill split-lost" id="split-lost-fill" style="width: 50%;" title="Lost items"></div>
+              <div class="split-fill split-found" id="split-found-fill" style="width: 50%;" title="Found items"></div>
+            </div>
+
+            <div class="progress-meta">
+              <span class="legend-indicator legend-lost"><strong>Lost:</strong> <span id="dash-lost-percent">0%</span> (<span id="dash-lost-count">0</span>)</span>
+              <span class="legend-indicator legend-found"><strong>Found:</strong> <span id="dash-found-percent">0%</span> (<span id="dash-found-count">0</span>)</span>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-card-header"><h3 class="analytics-title">Items by Category</h3></div>
+            <p class="analytics-desc">Which kinds of belongings go missing most often.</p>
+            <div id="category-bars" class="bar-list"></div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-card-header"><h3 class="analytics-title">Campus Hotspots</h3></div>
+            <p class="analytics-desc">Locations with the most reports.</p>
+            <div id="hotspot-bars" class="bar-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Status Update Confirmation Modal -->
+  <div id="confirm-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h3 id="modal-title" class="modal-title">Confirm Status Update</h3>
+          <p class="modal-subtitle" id="modal-subtitle">Mark item as returned to owner</p>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-body-content">
+        <!-- Injected details -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="modal-cancel-btn">Cancel</button>
+        <button type="button" class="btn btn-success btn-sm" id="modal-confirm-btn">Yes, Mark as Returned</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff Login Modal -->
+  <div id="login-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="login-title" class="modal-title">Staff Login</h3>
+          <p class="modal-subtitle">Staff can see full contact details and mark, edit or delete records.</p>
+        </div>
+      </div>
+      <form id="login-form" novalidate>
+        <div class="modal-body">
+          <label for="staff-password" class="form-label">Password</label>
+          <input type="password" id="staff-password" class="form-control no-icon" autocomplete="off">
+          <small class="field-error" id="login-error"></small>
+          <button type="button" class="link-btn" id="forgot-link">Forgot password?</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" id="login-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Log in</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgot-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="forgot-title" class="modal-title">Reset Staff Password</h3>
+          <p class="modal-subtitle">Answer the security question, then choose a new password.</p>
+        </div>
+      </div>
+      <form id="forgot-form" novalidate>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="recovery-code" class="form-label">What is the name of your Python teacher?</label>
+            <input type="text" id="recovery-code" class="form-control no-icon" autocomplete="off">
+            <small class="field-error" id="recovery-code-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="new-password" class="form-label">New password (6+ characters)</label>
+            <input type="password" id="new-password" class="form-control no-icon" autocomplete="new-password">
+            <small class="field-error" id="new-password-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="confirm-password" class="form-label">Confirm new password</label>
+            <input type="password" id="confirm-password" class="form-control no-icon" autocomplete="new-password">
+            <small class="field-error" id="confirm-password-error"></small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" id="forgot-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Reset password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Send Message Modal (staff) -->
+  <div id="message-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="message-title" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 id="message-title" class="modal-title">Send a Message to the Reporter</h3>
+          <p class="modal-subtitle" id="message-subtitle"></p>
+        </div>
+      </div>
+      <form id="message-form" novalidate>
+        <div class="modal-body">
+          <div class="modal-summary-box" id="message-to"></div>
+          <div class="form-group">
+            <label for="msg-text" class="form-label">Message <span class="required">*</span></label>
+            <textarea id="msg-text" class="form-control no-icon" rows="4" maxlength="300"></textarea>
+            <small class="field-error" id="msg-text-error"></small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" id="message-cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Send message</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SITE FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo-row">
+            <div class="footer-crest">
+              <svg viewBox="0 0 48 48" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M24 4L4 12V24C4 35.04 12.56 45.12 24 48C35.44 45.12 44 35.04 44 24V12L24 4Z" fill="#0B2545" stroke="#C59B27" stroke-width="2"/>
+                <path d="M24 10L10 16V24C10 32.5 16 40 24 42.5C32 40 38 32.5 38 24V16L24 10Z" fill="#133E70"/>
+                <path d="M24 16L18 22H30L24 16Z" fill="#C59B27"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="footer-title">Lost &amp; Found Management System</h4>
+              <p class="footer-subtitle">Bennett University</p>
+            </div>
+          </div>
+          <p class="footer-school">School of Computer Science Engineering and Technology</p>
+          <p class="footer-course">
+            Course: <strong>Computational Thinking and Programming</strong><br>
+            Course Code: <span class="badge-code">2026CSAE100</span>
+          </p>
+        </div>
+
+        <div class="footer-team">
+          <h5 class="footer-heading">Project Team Members</h5>
+          <ul class="team-list">
+            <li>
+              <span class="member-dot"></span>
+              <span class="member-name">Vishal Sharma S26CSEU3224</span>
+            </li>
+            <li>
+              <span class="member-dot"></span>
+              <span class="member-name">Shrey Chandila S26CSEU3257</span>
+            </li>
+            <li>
+              <span class="member-dot"></span>
+              <span class="member-name">Dhruv Kumar S26CSEU3230</span>
+            </li>
+            <li>
+              <span class="member-dot"></span>
+              <span class="member-name">Parth Sachan S26CSEU3213</span>
+            </li>
+            <li>
+              <span class="member-dot"></span>
+              <span class="member-name">Abhyuday Bajpai S26CSEU3218</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">Academic Project | Bennett University | 2026–27</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
